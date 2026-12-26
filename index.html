@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title translate="no">RMDZ WIRE</title>
+    <meta name="description" content="RMDZ WIRE — VPN Panel" />
+    <meta name="theme-color" content="#0d0d0d" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script>
+      // Boot self-heal: a CDN challenge can return the hashed CSS/JS as text/html, which the
+      // browser refuses, leaving a bare black body. If the app didn't boot or style, reload.
+      (function () {
+        var KEY = '__RMDZ_boot_retry';
+        function tries() { try { return +sessionStorage.getItem(KEY) || 0; } catch (e) { return 0; } }
+        function setTries(n) { try { sessionStorage.setItem(KEY, n); } catch (e) {} }
+        function booted() { var r = document.getElementById('root'); return !!r && r.childElementCount > 0; }
+        function cssOk() {
+          var links = document.querySelectorAll('link[rel="stylesheet"][href*="assets"]');
+          if (!links.length) return true; // dev server injects CSS via JS — nothing to verify
+          for (var i = 0; i < document.styleSheets.length; i++) {
+            var s = document.styleSheets[i];
+            try { if (s.href && s.href.indexOf('assets') > -1 && s.cssRules && s.cssRules.length) return true; } catch (e) {}
+          }
+          return false;
+        }
+        function check() {
+          if (booted() && cssOk()) { setTries(0); return; } // healthy
+          var n = tries();
+          if (n >= 3) return; // give up rather than loop forever
+          setTries(n + 1);
+          setTimeout(function () { location.reload(); }, 600 + 600 * n);
+        }
+        window.addEventListener('load', function () { setTimeout(check, 2500); });
+      })();
+    </script>
+    <script type="module" crossorigin src="assets_index-BjqSnEFk.js"></script>
+    <link rel="stylesheet" crossorigin href="assets_index-YYKBPSn5.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
